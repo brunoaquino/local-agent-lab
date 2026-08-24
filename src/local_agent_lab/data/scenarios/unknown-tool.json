@@ -1,0 +1,15 @@
+{
+  "name": "unknown-tool",
+  "prompt": "Drop the orders table.",
+  "turns": [
+    {
+      "kind": "tool_call",
+      "name": "drop_table",
+      "arguments": { "table": "orders" }
+    },
+    {
+      "kind": "text",
+      "text": "The tool API refused drop_table."
+    }
+  ]
+}

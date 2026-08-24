@@ -1,0 +1,54 @@
+[project]
+name = "local-agent-lab"
+version = "0.1.0"
+description = "Local agent lab: compose/notebook against a fake tool API. No paid LLM."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Bruno Carvalho de Aquino" },
+]
+keywords = ["agents", "lab", "docker-compose", "fake-tools", "reproducible"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/brunoaquino/local-agent-lab"
+Issues = "https://github.com/brunoaquino/local-agent-lab/issues"
+
+[project.scripts]
+local-agent-lab = "local_agent_lab.__main__:main"
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+local_agent_lab = ["py.typed", "data/*.json", "data/scenarios/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

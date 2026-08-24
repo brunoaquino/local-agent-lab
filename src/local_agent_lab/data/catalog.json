@@ -1,0 +1,17 @@
+{
+  "orders": {
+    "ORD-1001": {
+      "order_id": "ORD-1001",
+      "status": "packed",
+      "warehouse": "goiania-01",
+      "sku": "SKU-42"
+    }
+  },
+  "inventory": {
+    "SKU-42": {
+      "sku": "SKU-42",
+      "on_hand": 7,
+      "bin": "A-12"
+    }
+  }
+}

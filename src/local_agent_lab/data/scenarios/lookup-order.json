@@ -1,0 +1,20 @@
+{
+  "name": "lookup-order",
+  "prompt": "Where is order ORD-1001 and is SKU-42 in stock?",
+  "turns": [
+    {
+      "kind": "tool_call",
+      "name": "lookup_order",
+      "arguments": { "order_id": "ORD-1001" }
+    },
+    {
+      "kind": "tool_call",
+      "name": "get_inventory",
+      "arguments": { "sku": "SKU-42" }
+    },
+    {
+      "kind": "text",
+      "text": "ORD-1001 is packed at goiania-01. SKU-42 has 7 units in bin A-12."
+    }
+  ]
+}
